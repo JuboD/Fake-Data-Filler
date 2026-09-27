@@ -4,7 +4,15 @@ A Manifest V3 Chrome extension that creates fake identities locally, then fills 
 
 It supports names, usernames, email addresses, phone numbers, passwords, companies, addresses, city/state/ZIP, website URLs, and bios. You can choose exactly which categories to fill and copy any visible value with one click.
 
-## What's new in 1.0.3
+## What's new in 1.0.4
+
+- **No popup scrolling:** the complete interface now fits below Chrome's 600-pixel action-popup limit without hiding or removing any controls.
+- **Larger toolbar fox:** dedicated full-canvas 16, 24, 32, and 48-pixel action icons make the fox easier to recognize in Chrome's toolbar, including Retina displays.
+- **Correct icon separation:** toolbar icons no longer reuse the transparent padding required by the Chrome Web Store listing icon.
+- **Web Store-ready package icon:** the extension still includes a 128 × 128 PNG with 96 × 96 artwork and 16 pixels of transparent padding on every side.
+- **Updated popup branding:** the popup badge now uses the larger action artwork while keeping the existing glow animation.
+
+## Previous update: 1.0.3
 
 - **Fox identity:** the fox mascot is now used in the popup and as the Chrome toolbar icon at every required size.
 - **Web Store-ready icon sizing:** the 128 × 128 PNG keeps the artwork inside a 96 × 96 safe area with 16 pixels of transparent padding on every side.
@@ -24,6 +32,12 @@ Install it to stop repeatedly typing dummy information into registration forms, 
 ## Appearance
 
 Use the appearance button in the popup header to cycle through **System**, **Dark**, and **Day**. System mode follows Chrome's standard light/dark appearance preference and updates automatically when that preference changes.
+
+## Icon assets
+
+- `icons/action16.png`, `action24.png`, `action32.png`, and `action48.png` are optimized for the Chrome toolbar without Web Store padding.
+- `icons/icon128.png` is the normalized package icon required by the Chrome Web Store.
+- `store-assets/rendered/store-icon-128.png` is the upload-ready 128 × 128 graphic for the Chrome Developer Dashboard.
 
 ## Install locally
 
