@@ -4,7 +4,12 @@ A Manifest V3 Chrome extension that creates fake identities locally, then fills 
 
 It supports names, usernames, email addresses, phone numbers, passwords, companies, addresses, city/state/ZIP, website URLs, and bios. You can choose exactly which categories to fill and copy any visible value with one click.
 
-## What's new in 1.0.4
+## What's new in 1.0.5
+
+- **Optional winter snowfall:** the snowflake button beside the appearance control toggles gently drifting, rotating ice crystals in the popup.
+- Snowfall starts off, remembers your choice locally, and adapts to System, Dark, and Day modes. With reduced motion enabled, the crystals stay still.
+
+## Previous update: 1.0.4
 
 - **No popup scrolling:** the complete interface now fits below Chrome's 600-pixel action-popup limit without hiding or removing any controls.
 - **Larger toolbar fox:** dedicated full-canvas 16, 24, 32, and 48-pixel action icons make the fox easier to recognize in Chrome's toolbar, including Retina displays.
@@ -29,6 +34,8 @@ Fake Data Filler saves time when testing, designing, or completing web forms. Wi
 
 Install it to stop repeatedly typing dummy information into registration forms, checkout flows, profile pages, and other web forms. Choose what to fill, copy individual values when needed, and instantly generate a fresh identity. All generated data stays local in your browser: no account, tracking, or external data sharing.
 
+The popup also includes optional winter snowfall. Select the snowflake beside the theme button to turn it on or off.
+
 ## Appearance
 
 Use the appearance button in the popup header to cycle through **System**, **Dark**, and **Day**. System mode follows Chrome's standard light/dark appearance preference and updates automatically when that preference changes.
@@ -46,4 +53,4 @@ Use the appearance button in the popup header to cycle through **System**, **Dar
 3. Select **Load unpacked** and choose this folder.
 4. Pin **Fake Data Filler**, open a web form, choose the data categories, and select **Fill selected fields**.
 
-All generated form data stays in the popup and is not transmitted or stored. The selected appearance setting is stored only in the browser.
+Generated form data is created locally. Appearance and snowfall preferences are stored only in the browser.

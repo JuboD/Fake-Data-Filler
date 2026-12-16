@@ -1,0 +1,123 @@
+.app {
+  --ice-deep: #5899c8;
+  --ice-mid: #c4efff;
+  --ice-tip: #f1fbff;
+  --ice-edge: #9bdaff;
+  --ice-glint: #f4fcff;
+  --ice-shadow: #7ac1f857;
+  --snow-button: #2d3960;
+  --snow-border: #87bde8;
+  --snow-ink: #cef3ff;
+  isolation: isolate;
+}
+
+html[data-theme="light"] .app {
+  --ice-deep: #3d6fac;
+  --ice-mid: #83b1d7;
+  --ice-tip: #d8f3ff;
+  --ice-edge: #457cb1;
+  --ice-glint: #edfaff;
+  --ice-shadow: #4979ae37;
+  --snow-button: #e0f3ff;
+  --snow-border: #7cb0d9;
+  --snow-ink: #235782;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] .app {
+    --ice-deep: #3d6fac;
+    --ice-mid: #83b1d7;
+    --ice-tip: #d8f3ff;
+    --ice-edge: #457cb1;
+    --ice-glint: #edfaff;
+    --ice-shadow: #4979ae37;
+    --snow-button: #e0f3ff;
+    --snow-border: #7cb0d9;
+    --snow-ink: #235782;
+  }
+}
+
+.popup-header {
+  position: relative;
+  z-index: 2;
+}
+
+.popup-header .logo { flex: 0 0 35px; }
+.popup-header .header-actions { flex: none; }
+
+.snow-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.snow-toggle-icon {
+  display: block;
+  transform-origin: center;
+  transition: transform .35s ease;
+}
+
+.snow-toggle[aria-pressed="true"] {
+  color: var(--snow-ink);
+  background: var(--snow-button);
+  border-color: var(--snow-border);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--snow-border) 32%, transparent);
+}
+
+.snow-toggle[aria-pressed="true"] .snow-toggle-icon { transform: rotate(30deg); }
+.snow-toggle:focus-visible { outline: 2px solid var(--snow-border); outline-offset: 2px; }
+
+.snowfall-layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  container-type: size;
+  transition: opacity .55s ease;
+}
+
+.app[data-snow="on"] .snowfall-layer { opacity: 1; }
+.snowfall-crystal-defs { position: absolute; }
+
+.snowfall-particle {
+  position: absolute;
+  top: -40px;
+  left: var(--x);
+  margin-left: calc(var(--flake-size) / -2);
+  opacity: var(--alpha);
+  animation: snowfall-fall var(--fall-time) var(--fall-phase) linear infinite paused;
+}
+
+.snowfall-flake {
+  display: block;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  filter: drop-shadow(0 0 1.4px var(--ice-shadow));
+  animation: snowfall-sway var(--sway-time) var(--sway-phase) ease-in-out infinite alternate paused;
+}
+
+.app[data-snow="on"] .snowfall-particle,
+.app[data-snow="on"] .snowfall-flake { animation-play-state: running; }
+
+@keyframes snowfall-fall {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100cqh + 44px)); }
+}
+
+@keyframes snowfall-sway {
+  from { transform: translateX(calc(-1 * var(--sway))) rotate(var(--angle)); }
+  to { transform: translateX(var(--sway)) rotate(calc(var(--angle) + 64deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app[data-snow="on"] .snowfall-particle,
+  .app[data-snow="on"] .snowfall-flake {
+    /* Keep the initially scattered crystals visible and still. */
+    animation-iteration-count: infinite !important;
+    animation-play-state: paused;
+  }
+  .app[data-snow="on"] .snowfall-particle { animation-duration: var(--fall-time) !important; }
+  .app[data-snow="on"] .snowfall-flake { animation-duration: var(--sway-time) !important; }
+}
